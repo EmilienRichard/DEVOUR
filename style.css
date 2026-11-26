@@ -1,0 +1,261 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #0a0606;
+  color: #d8cfc6;
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 1.6;
+}
+
+/* ---------- HERO : lampe torche qui suit la souris ---------- */
+.hero {
+  --x: 50%;
+  --y: 50%;
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+  background: radial-gradient(circle at 30% 20%, #4a0d0d, #120404 70%);
+}
+
+/* le noir qui recouvre le hero, percé par un cercle de lumière */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle 220px at var(--x) var(--y), transparent 0%, rgba(0, 0, 0, 0.96) 100%);
+  transition: opacity 0.8s;
+  pointer-events: none;
+}
+
+.hero.eclaire::before {
+  opacity: 0;
+}
+
+.hero-contenu {
+  position: relative;
+  max-width: 560px;
+  padding: 20px;
+}
+
+h1 {
+  font-size: clamp(4rem, 14vw, 9rem);
+  letter-spacing: 0.15em;
+  color: #b3121a;
+  text-shadow: 0 0 25px #5c0000;
+  animation: tremble 3s infinite;
+}
+
+@keyframes tremble {
+
+  0%,
+  90%,
+  100% {
+    transform: translate(0, 0);
+  }
+
+  92% {
+    transform: translate(-4px, 2px);
+  }
+
+  94% {
+    transform: translate(5px, -2px);
+  }
+
+  96% {
+    transform: translate(-3px, -3px);
+  }
+
+  98% {
+    transform: translate(3px, 3px);
+  }
+}
+
+.hero p {
+  margin: 20px 0 30px;
+  font-size: 1.15rem;
+}
+
+button,
+.btn-steam {
+  display: inline-block;
+  padding: 12px 22px;
+  margin: 5px;
+  border: 2px solid #b3121a;
+  background: transparent;
+  color: #f1e6dc;
+  font-family: inherit;
+  font-size: 1rem;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.3s, transform 0.2s;
+}
+
+button:hover,
+.btn-steam:hover {
+  background: #b3121a;
+  transform: scale(1.05);
+}
+
+/* ---------- SECTIONS ---------- */
+section {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 70px 20px 20px;
+}
+
+h2 {
+  margin-bottom: 30px;
+  font-size: 2rem;
+  color: #e8dcd0;
+}
+
+.roster,
+.squad {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 22px;
+}
+
+.squad {
+  min-height: 120px;
+  padding: 20px;
+  border: 2px dashed #3a1a1a;
+}
+
+.squad:empty::before {
+  content: "Aucun lieu choisi. Ajoute-en un depuis la liste du dessus.";
+  color: #7a6a6a;
+}
+
+/* ---------- CARTES ---------- */
+.card {
+  --mx: 50%;
+  --my: 50%;
+  position: relative;
+  padding: 24px;
+  background: #170c0c;
+  border: 1px solid #2c1515;
+  overflow: hidden;
+  transition: border-color 0.3s, transform 0.3s;
+}
+
+/* halo rouge qui suit la souris dans la carte */
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle 140px at var(--mx) var(--my), rgba(179, 18, 26, 0.35), transparent);
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
+
+.card:hover::before {
+  opacity: 1;
+}
+
+.card h3 {
+  margin-bottom: 10px;
+  font-size: 1.4rem;
+  color: #f1e6dc;
+}
+
+.card p {
+  margin-bottom: 18px;
+  font-size: 0.95rem;
+}
+
+.card.choisie {
+  border-color: #b3121a;
+  transform: rotate(-1deg);
+  animation: pulse 2.5s infinite;
+}
+
+@keyframes pulse {
+
+  0%,
+  100% {
+    box-shadow: 0 0 0 rgba(179, 18, 26, 0);
+  }
+
+  50% {
+    box-shadow: 0 0 22px rgba(179, 18, 26, 0.6);
+  }
+}
+
+/* ---------- FENÊTRE MODALE ---------- */
+.modal {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.85);
+  animation: apparition 0.4s forwards;
+  z-index: 10;
+}
+
+.modal.fermeture {
+  animation: disparition 0.5s forwards;
+}
+
+.modal-boite {
+  max-width: 480px;
+  padding: 35px;
+  background: #1a0a0a;
+  border: 2px solid #b3121a;
+}
+
+.modal-boite h2 {
+  color: #b3121a;
+}
+
+.modal-boite p {
+  margin-bottom: 20px;
+}
+
+@keyframes apparition {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes disparition {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+footer {
+  margin-top: 80px;
+  padding: 30px;
+  text-align: center;
+  font-size: 0.85rem;
+  color: #7a6a6a;
+  border-top: 1px solid #2c1515;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  h1,
+  .card.choisie {
+    animation: none;
+  }
+}
